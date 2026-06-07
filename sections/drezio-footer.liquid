@@ -1,0 +1,56 @@
+{% comment %}DREZIO FOOTER SECTION{% endcomment %}
+
+<footer class="drezio-footer" id="section-{{ section.id }}">
+  <div class="drezio-footer__main">
+    <div class="drezio-footer__grid">
+      <div class="drezio-footer__brand">
+        <a href="/" class="drezio-footer__logo">{{ shop.name }}</a>
+        <p class="drezio-footer__tagline">{{ section.settings.tagline }}</p>
+        <div class="drezio-footer__social">
+          {%- if settings.social_facebook_link != blank -%}<a href="{{ settings.social_facebook_link }}" class="drezio-footer__social-link" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>{%- endif -%}
+          {%- if settings.social_instagram_link != blank -%}<a href="{{ settings.social_instagram_link }}" class="drezio-footer__social-link" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>{%- endif -%}
+          {%- if settings.social_tiktok_link != blank -%}<a href="{{ settings.social_tiktok_link }}" class="drezio-footer__social-link" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>{%- endif -%}
+        </div>
+      </div>
+      {%- for linklist in linklists -%}
+        {%- if linklist.handle contains 'footer' -%}
+          <div class="drezio-footer__menu-col">
+            <h4 class="drezio-footer__menu-title drezio-heading-sm">{{ linklist.title }}</h4>
+            <ul class="drezio-footer__menu">
+              {%- for link in linklist.links -%}
+                <li class="drezio-footer__menu-item"><a href="{{ link.url }}" class="drezio-footer__menu-link">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="drezio-footer__bottom">
+    <div class="drezio-footer__bottom-content">
+      <p class="drezio-footer__copyright">&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. {{ section.settings.copyright }}</p>
+      <div class="drezio-footer__payments">
+        <svg width="40" height="26" viewBox="0 0 40 26" fill="none"><rect width="40" height="26" rx="4" fill="#F1F5F9"/><text x="20" y="17" text-anchor="middle" fill="#64748B" font-size="10" font-family="sans-serif" font-weight="600">VISA</text></svg>
+        <svg width="40" height="26" viewBox="0 0 40 26" fill="none"><rect width="40" height="26" rx="4" fill="#F1F5F9"/><text x="20" y="17" text-anchor="middle" fill="#64748B" font-size="8" font-family="sans-serif" font-weight="600">MC</text></svg>
+        <svg width="40" height="26" viewBox="0 0 40 26" fill="none"><rect width="40" height="26" rx="4" fill="#F1F5F9"/><text x="20" y="17" text-anchor="middle" fill="#64748B" font-size="8" font-family="sans-serif" font-weight="600">AMEX</text></svg>
+        <svg width="40" height="26" viewBox="0 0 40 26" fill="none"><rect width="40" height="26" rx="4" fill="#F1F5F9"/><text x="20" y="17" text-anchor="middle" fill="#64748B" font-size="8" font-family="sans-serif" font-weight="600">Pay</text></svg>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+.drezio-footer{background:#0F172A;color:#CBD5E1}.drezio-footer__main{padding:4rem 0;border-bottom:1px solid rgba(255,255,255,0.1)}.drezio-footer__grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:3rem;max-width:1400px;margin:0 auto;padding:0 2rem}.drezio-footer__brand{max-width:320px}.drezio-footer__logo{color:#fff;font-family:var(--font-heading-family);font-size:1.75rem;font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;margin-bottom:1rem;text-decoration:none;display:block}.drezio-footer__tagline{color:#94A3B8;margin-bottom:1.5rem}.drezio-footer__social{display:flex;gap:1rem}.drezio-footer__social-link{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.1);color:#fff;transition:all 0.2s ease}.drezio-footer__social-link:hover{background:#2563EB}.drezio-footer__menu-title{color:#fff;margin-bottom:1.25rem}.drezio-footer__menu{list-style:none;padding:0;margin:0}.drezio-footer__menu-item{margin-bottom:0.75rem}.drezio-footer__menu-link{color:#94A3B8;text-decoration:none;font-size:0.9375rem;transition:color 0.2s ease}.drezio-footer__menu-link:hover{color:#fff}.drezio-footer__bottom{padding:1.5rem 0}.drezio-footer__bottom-content{max-width:1400px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}.drezio-footer__copyright{color:#64748B;font-size:0.875rem}.drezio-footer__payments{display:flex;gap:0.5rem}@media(max-width:989px){.drezio-footer__grid{grid-template-columns:1fr 1fr;gap:2rem}}@media(max-width:549px){.drezio-footer__grid{grid-template-columns:1fr}.drezio-footer__bottom-content{flex-direction:column;text-align:center}}
+</style>
+
+{% schema %}
+{
+  "name": "Drezio Footer",
+  "tag": "footer",
+  "class": "section",
+  "settings": [
+    {"type": "text", "id": "tagline", "default": "Premium workwear-inspired apparel for skilled tradespeople.", "label": "Tagline"},
+    {"type": "text", "id": "copyright", "default": "All rights reserved.", "label": "Copyright Text"}
+  ]
+}
+{% endschema %}

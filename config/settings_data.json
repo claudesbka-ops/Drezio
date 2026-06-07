@@ -1,0 +1,14 @@
+{
+  "current": {
+    "colors_text": "#0F172A",
+    "colors_background_1": "#FFFFFF",
+    "colors_background_2": "#F8F4E8",
+    "colors_accent_1": "#2563EB",
+    "colors_accent_2": "#F97316",
+    "type_header_font": "assistant_n4",
+    "type_body_font": "assistant_n4",
+    "heading_scale": 100,
+    "body_scale": 100,
+    "favicon": ""
+  }
+}

@@ -1,0 +1,35 @@
+{% comment %}DREZIO NEWSLETTER SECTION{% endcomment %}
+
+<div class="drezio-newsletter" id="section-{{ section.id }}">
+  <div class="drezio-newsletter__container">
+    {%- if section.settings.heading != blank -%}<h2 class="drezio-newsletter__heading drezio-heading-md">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<p class="drezio-newsletter__text">{{ section.settings.text }}</p>{%- endif -%}
+    {% form 'customer', class: 'drezio-newsletter__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" class="drezio-newsletter__input" placeholder="{{ section.settings.placeholder }}" required>
+      <button type="submit" class="drezio-button drezio-newsletter__button">{{ section.settings.button_label }}</button>
+    {% endform %}
+    {%- if section.settings.show_disclaimer -%}<p class="drezio-newsletter__disclaimer">{{ section.settings.disclaimer }}</p>{%- endif -%}
+  </div>
+</div>
+
+<style>
+.drezio-newsletter{padding:5rem 0;background:#2563EB}.drezio-newsletter__container{max-width:600px;margin:0 auto;text-align:center;padding:0 2rem}.drezio-newsletter__heading{color:#fff;margin-bottom:0.75rem}.drezio-newsletter__text{color:rgba(255,255,255,0.9);margin-bottom:2rem}.drezio-newsletter__form{display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center}.drezio-newsletter__input{flex:1;min-width:280px;padding:1rem 1.25rem;border:none;font-size:1rem;background:#fff}.drezio-newsletter__input::placeholder{color:#64748B}.drezio-newsletter__input:focus{outline:2px solid #F97316;outline-offset:-2px}.drezio-newsletter__button{background:#0F172A;color:#fff}.drezio-newsletter__button:hover{background:#000}.drezio-newsletter__disclaimer{color:rgba(255,255,255,0.7);font-size:0.75rem;margin-top:1rem}
+</style>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {"type": "text", "id": "heading", "default": "Join The Trade", "label": "Heading"},
+    {"type": "text", "id": "text", "default": "Get exclusive drops, trade tips, and early access to new designs.", "label": "Text"},
+    {"type": "text", "id": "placeholder", "default": "Enter your email", "label": "Placeholder"},
+    {"type": "text", "id": "button_label", "default": "Subscribe", "label": "Button Label"},
+    {"type": "checkbox", "id": "show_disclaimer", "default": true, "label": "Show Disclaimer"},
+    {"type": "text", "id": "disclaimer", "default": "No spam. Unsubscribe anytime.", "label": "Disclaimer Text"}
+  ],
+  "presets": [{"name": "Newsletter"}]
+}
+{% endschema %}

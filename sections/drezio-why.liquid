@@ -1,0 +1,55 @@
+{% comment %}DREZIO WHY SECTION{% endcomment %}
+
+<div class="drezio-why" id="section-{{ section.id }}">
+  <div class="drezio-why__header">
+    {%- if section.settings.heading != blank -%}<h2 class="drezio-why__heading drezio-heading-lg">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.subheading != blank -%}<p class="drezio-why__subheading">{{ section.settings.subheading }}</p>{%- endif -%}
+  </div>
+  <div class="drezio-why__grid">
+    {%- for block in section.blocks -%}
+      <div class="drezio-why__card" {{ block.shopify_attributes }}>
+        <div class="drezio-why__icon">{%- render 'icon-drezio', icon: block.settings.icon -%}</div>
+        {%- if block.settings.title != blank -%}<h3 class="drezio-why__card-title drezio-heading-sm">{{ block.settings.title }}</h3>{%- endif -%}
+        {%- if block.settings.text != blank -%}<p class="drezio-why__card-text">{{ block.settings.text }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+.drezio-why{padding:5rem 0;background:#0F172A}.drezio-why__header{text-align:center;margin-bottom:4rem;padding:0 2rem}.drezio-why__heading{color:#fff}.drezio-why__subheading{color:#94A3B8;margin-top:0.75rem;max-width:600px;margin-left:auto;margin-right:auto}.drezio-why__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1200px;margin:0 auto;padding:0 2rem}.drezio-why__card{text-align:center;padding:2.5rem 2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1)}.drezio-why__icon{width:64px;height:64px;margin:0 auto 1.5rem;color:#2563EB}.drezio-why__card-title{color:#fff;margin-bottom:0.75rem}.drezio-why__card-text{color:#94A3B8}@media(max-width:989px){.drezio-why__grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:749px){.drezio-why__grid{grid-template-columns:1fr}.drezio-why__card{padding:2rem 1.5rem}}
+</style>
+
+{% schema %}
+{
+  "name": "Why Drezio",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [
+    {"type": "text", "id": "heading", "default": "Why Drezio?", "label": "Heading"},
+    {"type": "text", "id": "subheading", "default": "Built different for people who work different", "label": "Subheading"}
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {"type": "select", "id": "icon", "options": [{"value": "tools", "label": "Tools"}, {"value": "quality", "label": "Quality"}, {"value": "gift", "label": "Gift"}, {"value": "shipping", "label": "Shipping"}, {"value": "shield", "label": "Shield"}], "default": "tools", "label": "Icon"},
+        {"type": "text", "id": "title", "default": "Designed For Tradespeople", "label": "Title"},
+        {"type": "textarea", "id": "text", "default": "Every design is inspired by real trade work and field-tested by professionals like you.", "label": "Text"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Drezio",
+      "blocks": [
+        {"type": "feature", "settings": {"icon": "tools", "title": "Designed For Tradespeople", "text": "Every design is inspired by real trade work and field-tested by professionals like you."}},
+        {"type": "feature", "settings": {"icon": "quality", "title": "Premium Quality", "text": "Heavyweight fabrics, durable prints, and construction that holds up through real workdays."}},
+        {"type": "feature", "settings": {"icon": "gift", "title": "Great Gift Options", "text": "Show appreciation for the skilled tradespeople in your life with gear they'll actually wear."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+# Shopify Theme GitIgnore
+.DS_Store
+node_modules/
+*.log
+.env
+.env.local
+theme.lock
+config.yml

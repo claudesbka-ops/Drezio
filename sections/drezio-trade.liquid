@@ -1,0 +1,231 @@
+{% comment %}
+  DREZIO SHOP BY TRADE SECTION
+  Purpose: Category navigation for immediate trade selection
+{% endcomment %}
+
+<div class="drezio-trade" id="section-{{ section.id }}">
+  <div class="drezio-trade__header">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="drezio-trade__heading drezio-heading-lg">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="drezio-trade__subheading drezio-body">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="drezio-trade__grid">
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.collection.url }}" class="drezio-trade__card" {{ block.shopify_attributes }}>
+        <div class="drezio-trade__card-image">
+          {%- if block.settings.image -%}
+            <img
+              srcset="{{ block.settings.image | image_url: width: 600 }} 600w,
+                      {{ block.settings.image | image_url: width: 400 }} 400w"
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              sizes="(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw"
+              alt="{{ block.settings.image.alt | escape }}"
+              width="600"
+              height="600"
+              loading="lazy"
+            >
+          {%- else -%}
+            <div style="background-color: #0F172A; width: 100%; height: 100%;"></div>
+          {%- endif -%}
+        </div>
+        <div class="drezio-trade__card-overlay"></div>
+        <div class="drezio-trade__card-content">
+          {%- if block.settings.label != blank -%}
+            <div class="drezio-trade__card-label drezio-label">{{ block.settings.label }}</div>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="drezio-trade__card-title drezio-heading-sm">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.collection != blank -%}
+            <div class="drezio-trade__card-count drezio-body-sm">
+              {{ block.settings.collection.products_count }} Products
+            </div>
+          {%- endif -%}
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  .drezio-trade {
+    padding: 5rem 0;
+    background-color: #F8F4E8;
+  }
+
+  .drezio-trade__header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 0 2rem;
+  }
+
+  .drezio-trade__heading {
+    color: #0F172A;
+  }
+
+  .drezio-trade__subheading {
+    color: #475569;
+    margin-top: 0.75rem;
+  }
+
+  .drezio-trade__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .drezio-trade__card {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background-color: #0F172A;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+  }
+
+  .drezio-trade__card-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .drezio-trade__card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .drezio-trade__card:hover .drezio-trade__card-image img {
+    transform: scale(1.05);
+  }
+
+  .drezio-trade__card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(15, 23, 42, 0.8) 100%
+    );
+    z-index: 1;
+  }
+
+  .drezio-trade__card-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .drezio-trade__card-label {
+    color: #F97316;
+    margin-bottom: 0.25rem;
+  }
+
+  .drezio-trade__card-title {
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+  }
+
+  .drezio-trade__card-count {
+    color: #94A3B8;
+  }
+
+  @media screen and (max-width: 989px) {
+    .drezio-trade__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 549px) {
+    .drezio-trade__grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    
+    .drezio-trade__card {
+      aspect-ratio: 16/9;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Shop By Trade",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Shop By Trade",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "default": "Find apparel made for your craft",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trade",
+      "name": "Trade Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "For",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Electricians",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Trade",
+      "blocks": [
+        {
+          "type": "trade"
+        },
+        {
+          "type": "trade"
+        },
+        {
+          "type": "trade"
+        },
+        {
+          "type": "trade"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
