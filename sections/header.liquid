@@ -1,0 +1,39 @@
+{% comment %}Minimal header{% endcomment %}
+<header class="drezio-header" style="background: {{ section.settings.background_color }}; padding: 16px 24px;">
+  <div class="drezio-header__container" style="display: flex; align-items: center; justify-content: space-between; max-width: 1400px; margin: 0 auto;">
+    <a href="/" class="drezio-header__logo" style="font-family: var(--font-heading-family); font-size: 24px; font-weight: 800; text-transform: uppercase; color: {{ section.settings.logo_color }}; text-decoration: none;">
+      {{ shop.name }}
+    </a>
+    <nav class="drezio-header__nav" style="display: flex; gap: 32px;">
+      {% for link in linklists[section.settings.menu].links %}
+        <a href="{{ link.url }}" style="color: {{ section.settings.nav_color }}; text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500;">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="drezio-header__icons" style="display: flex; gap: 20px; align-items: center;">
+      <a href="/search" style="color: {{ section.settings.icon_color }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <a href="/account" style="color: {{ section.settings.icon_color }};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="/cart" style="color: {{ section.settings.icon_color }}; position: relative;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        {% if cart.item_count > 0 %}
+          <span style="position: absolute; top: -8px; right: -8px; background: #F97316; color: white; font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "default": "main-menu", "label": "Menu" },
+    { "type": "color", "id": "background_color", "default": "#FFFFFF", "label": "Background" },
+    { "type": "color", "id": "logo_color", "default": "#0F172A", "label": "Logo color" },
+    { "type": "color", "id": "nav_color", "default": "#0F172A", "label": "Nav color" },
+    { "type": "color", "id": "icon_color", "default": "#0F172A", "label": "Icon color" }
+  ]
+}
+{% endschema %}

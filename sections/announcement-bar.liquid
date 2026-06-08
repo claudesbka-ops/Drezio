@@ -1,0 +1,28 @@
+{% comment %}Simple announcement bar{% endcomment %}
+{% if section.settings.show_announcement %}
+  <div class="announcement-bar" style="background-color: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};">
+    <div class="announcement-bar__content">
+      {{ section.settings.text }}
+      {% if section.settings.link != blank %}
+        <a href="{{ section.settings.link }}" class="announcement-bar__link">{{ section.settings.link_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+  <style>
+    .announcement-bar { padding: 10px; text-align: center; font-size: 14px; }
+    .announcement-bar__link { text-decoration: underline; margin-left: 8px; font-weight: 600; }
+  </style>
+{% endif %}
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    { "type": "checkbox", "id": "show_announcement", "default": true, "label": "Show announcement" },
+    { "type": "textarea", "id": "text", "default": "Free shipping on orders over $75 | Built for the trade", "label": "Text" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "link_text", "default": "Shop Now", "label": "Link text" },
+    { "type": "color", "id": "background_color", "default": "#0F172A", "label": "Background" },
+    { "type": "color", "id": "text_color", "default": "#FFFFFF", "label": "Text color" }
+  ]
+}
+{% endschema %}
